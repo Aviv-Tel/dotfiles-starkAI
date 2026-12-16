@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=starkai-theme
+Description=Inspired by Marvel and Tony Stark
+Author=Aviv Shrestha
+Website=https://aviv.com.np
+License=MIT
+Type=sddm-theme
+Version=1
+ConfigFile=Themes/stark.conf
+MainScript=Main.qml
+TranslationsDirectory=translations
+QtVersion=6

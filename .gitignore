@@ -1,0 +1,20 @@
+# Secrets, Keys, and tokens
+.ssh/
+.gnupg/
+*.env
+*.key
+*.pem
+*secret*
+*token*
+
+# Cache, Logs, and Temporary Files
+*.log
+*.bak
+*.swp
+.cache/
+Trash/
+
+# OS & Editor Clutter
+.DS_Store
+.vscode/
+EOF
