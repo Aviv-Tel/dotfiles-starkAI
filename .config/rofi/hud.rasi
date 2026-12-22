@@ -1,0 +1,63 @@
+* {
+    font: "JetBrainsMono Nerd Font 12";
+    bg: #0A0A0DF0;
+    fg: #A8A192;
+    accent: #8A6914;
+    sel: #4A0E1A;
+    alert: #5C0A0A;
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    background-color: @bg;
+    width: 640px;
+    border: 1px;
+    border-color: @accent;
+    border-radius: 12px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    padding: 12px;
+    spacing: 8px;
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    padding: 0px 0px 8px 0px;
+    border: 0px 0px 1px 0px;
+    border-color: @accent;
+}
+
+prompt {
+    text-color: @accent;
+    padding: 0px 8px 0px 0px;
+}
+
+entry {
+    placeholder: "query...";
+    placeholder-color: @fg;
+}
+
+listview {
+    lines: 12;
+    spacing: 2px;
+    scrollbar: false;
+}
+
+element {
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+element selected.normal {
+    background-color: @sel;
+    text-color: @accent;
+}
+
+element-text {
+    background-color: inherit;
+    text-color: inherit;
+}
+
