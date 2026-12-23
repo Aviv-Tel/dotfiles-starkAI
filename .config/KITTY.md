@@ -20,6 +20,13 @@ It includes:
 - **Font Configuration:** Defines the font family and font size.
 - **Appearance:** Controls the overall look and feel of the terminal.
 
+Go to `~/.bashrc`
+Add this line at the bottom of the code and change the Color according to your choice: 
+`
+PS1='\[\033[38;2;212;175;55m\][\u]\[\033[38;2;128;0;32m\] : \  [\033[38;2;201;162;39m\]'
+   trap 'printf "\033[0m"' DEBUG
+`
+
 ## Fastfetch
 
 Fastfetch is used to display PC and desktop environment information directly in the terminal.

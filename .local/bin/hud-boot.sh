@@ -8,7 +8,7 @@ GAP=2
 mapfile -t files < <(printf '%s\n' "$FRAMES"/frame*.txt | sort -V)
 (( ${#files[@]} )) || exec "${SHELL:-/bin/bash}"
 
-mapfile -t info < <(fastfetch --logo none)
+mapfile -t info < <(fastfetch --logo none --pipe false)
 
 # Widest art line across all frames, and widest info line with ANSI stripped
 art_w=0
