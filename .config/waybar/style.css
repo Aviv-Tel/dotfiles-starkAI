@@ -1,0 +1,147 @@
+* {
+  font-family: "JetBrainsMono Nerd Font", "Fira Code", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: none;
+}
+
+window#waybar {
+  background-color: transparent;
+  color: #c9a227;
+}
+
+window#waybar > box {
+  margin: 6px 14px 4px 14px;
+  padding: 2px 10px;
+  background-color: rgba(10, 8, 12, 0.9);
+  border-radius: 18px;
+  border: 1px solid rgba(122, 28, 36, 0.85);
+}
+
+#clock,
+#workspaces,
+#network,
+#bluetooth,
+#backlight,
+#pulseaudio,
+#battery,
+#tray {
+  padding: 2px 10px;
+  margin: 0;
+  background-color: transparent;
+  color: #c9a227;
+}
+
+#clock {
+  color: #d4af37;
+  padding-left: 8px;
+}
+
+#tray {
+  padding-right: 8px;
+}
+
+#workspaces button {
+  padding: 2px 8px;
+  margin: 0 2px;
+  color: rgba(201, 162, 39, 0.45);
+  background-color: transparent;
+  border-radius: 12px;
+}
+
+#workspaces button.occupied {
+  color: #c9a227;
+}
+
+/*
+Just a fun corrupted animation style keep it remove it your choice
+*/
+@keyframes electrical-glitch {
+  0% {
+    color: #ffffff;
+    background-color: rgba(255, 42, 60, 1);
+  }
+  12% {
+    color: #0a080c;
+    background-color: rgba(10, 8, 12, 0.95);
+  }
+  24% {
+    color: #ffffff;
+    background-color: rgba(220, 20, 45, 0.95);
+  }
+  36% {
+    color: #0a080c;
+    background-color: transparent;
+  }
+  48% {
+    color: #ff8590;
+    background-color: rgba(255, 42, 60, 0.9);
+  }
+  60% {
+    color: #0a080c;
+    background-color: rgba(20, 5, 8, 0.9);
+  }
+  74% {
+    color: #ffffff;
+    background-color: rgba(185, 22, 38, 0.85);
+  }
+  88% {
+    color: #ff4d5a;
+    background-color: rgba(80, 15, 22, 0.5);
+  }
+  100% {
+    color: #ff6b78;
+    background-color: rgba(122, 28, 36, 0.78);
+  }
+}
+
+#workspaces button.active {
+  color: #500007;
+  background-color: rgba(144, 138, 13, 0.78);
+  border-radius: 12px;
+  animation-name: electrical-glitch;
+  animation-duration: 0.85s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+}
+
+#workspaces button.urgent {
+  color: #ffffff;
+  background-color: rgba(210, 25, 45, 0.95);
+  border-radius: 12px;
+}
+
+#workspaces button:hover {
+  color: #ff8590;
+  background-color: rgba(122, 28, 36, 0.4);
+}
+
+#backlight {
+  color: #d4af37;
+}
+
+#network.disconnected,
+#bluetooth.disabled,
+#bluetooth.off,
+#pulseaudio.muted,
+#battery.warning,
+#battery.critical {
+  color: #ff4d5a;
+}
+
+#bluetooth.connected,
+#battery.charging,
+#battery.plugged {
+  color: #e6c252;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  color: #ff4d5a;
+}
+

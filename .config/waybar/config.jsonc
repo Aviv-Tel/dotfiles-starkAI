@@ -1,0 +1,114 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 26,
+  "spacing": 0,
+  //Configure the module however you want
+  "modules-left": ["clock"],
+  "modules-center": ["hyprland/workspaces"],
+  "modules-right": ["network", "bluetooth", "backlight", "pulseaudio", "battery", "tray"],
+
+  "hyprland/workspaces": {
+    "format": "[{icon}]",
+    //Change the name of the workspace if you like
+    "format-icons": {
+      "1": "SUN",
+      "2": "MERCURY",
+      "3": "VENUS",
+      "4": "EARTH",
+      "5": "MARS",
+      "6": "JUPITER",
+      "7": "SATURN",
+      "8": "URANUS",
+      "9": "NEPTUNE",
+      "default": "{id}"
+    },
+    //Number of workspace you want to show
+    "persistent-workspaces": {
+      "*": 4
+    },
+    "on-click": "activate",
+    "all-outputs": false
+  },
+  //Configure the below however you want I went with the ASCII Design
+  "clock": {
+    "format": "{:%H:%M:%S  %a %d %b}",
+    "interval": 1,
+    "tooltip": false
+  },
+  "backlight": {
+    "format": "BRT [{icon}] {percent}%",
+    "format-icons": [
+      "░░░░░░",
+      "█░░░░░",
+      "██░░░░",
+      "███░░░",
+      "████░░",
+      "█████░",
+      "██████"
+    ],
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-"
+  },
+  "network": {
+    "format-wifi": "NET {essid}",
+    "format-ethernet": "NET ETH",
+    "format-disconnected": "NET --",
+    "interval": 10,
+    "on-click": "nm-connection-editor"
+  },
+  "bluetooth": {
+    "format": "BT {status}",
+    "format-disabled": "BT OFF",
+    "format-connected": "{device_alias}",
+    "format-connected-battery": "{device_alias} {device_battery_percentage}%",
+    "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+    "on-click": "blueman-manager"
+  },
+  "pulseaudio": {
+    "format": "VOL [{icon}] {volume}%",
+    "format-muted": "VOL [░░░░░░] MUTE",
+    "format-icons": {
+      "default": [
+        "░░░░░░",
+        "█░░░░░",
+        "██░░░░",
+        "███░░░",
+        "████░░",
+        "█████░",
+        "██████"
+      ]
+    },
+    "on-click": "pavucontrol"
+  },
+  "battery": {
+    "interval": 2,
+    "format": "BAT [{icon}] {capacity}%",
+    "format-charging": "CHG [{icon}] {capacity}%",
+    "format-plugged": "PLG [{icon}] {capacity}%",
+    "format-icons": [
+      "░░░░░░",
+      "█░░░░░",
+      "██░░░░",
+      "███░░░",
+      "████░░",
+      "█████░",
+      "██████"
+    ],
+    "states": {
+      "warning": 25,
+      "critical": 10
+    }
+  },
+  "tray": {
+    "spacing": 8,
+    "ignore-list": ["blueman"],
+    "icons": {
+      "blueman": false,
+      "blueman-applet": false
+    }
+  }
+}
