@@ -1,0 +1,29 @@
+{
+  "logo": {
+    "type": "file-raw",
+    "source": "~/.config/fastfetch/frames/frame24.txt",
+    "padding": { "right": 3 },
+    "color": { "1": "#800020" }
+  },
+  "display": {
+    "separator": "  ::  ",
+    "color": { "keys": "#b8860b", "title": "#c9c9cc", "output": "#c9c9cc" }
+  },
+  "modules": [
+    "title",
+    "separator",
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    "wm",
+    "terminal",
+    "cpu",
+    "gpu",
+    "memory",
+    "break"
+  ]
+}
+
