@@ -6,4 +6,20 @@ This is my personal RICE inspired by Marvel and Tony Stark's AI agents. It conta
 This is (Simple Display Desktop Manager) the login manager before hyperlaunch is launched. 
 
 ## ROFI
-This is the application launcher.
+This is the application launcher, power menu and clipboard launcher.
+
+## Kitty
+
+## FastFetch
+
+## ASCII Art
+
+## EWW
+
+## AWWW
+
+## Waybar
+
+## Hyprlock
+
+## Firefox
