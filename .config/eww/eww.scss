@@ -1,0 +1,140 @@
+$bg-translucent: rgba(8, 8, 10, 0.85);
+$panel-bg:       rgba(15, 15, 20, 0.78);
+$fg:             #d4d4d8;
+$gold:           #b8860b;
+$gold-bright:    #eab308;
+$gold-dim:       rgba(184, 134, 11, 0.30);
+$burgundy:       #800020;
+$burg-glow:      #dc2626;
+$dim:            #52525b;
+
+* {
+  all: unset;
+  font-family: "JetBrainsMono Nerd Font Mono", monospace;
+  font-size: 11.5px;
+  color: $fg;
+}
+
+.sidebar-frame {
+  background-color: $bg-translucent;
+  border: 1px solid $gold-dim;
+  border-radius: 6px;
+  padding: 10px;
+  transition: border 300ms ease;
+}
+
+.alert-border {
+  border: 1px solid $burg-glow;
+  box-shadow: inset 0 0 18px rgba(128, 0, 32, 0.45);
+}
+
+.panel {
+  background-color: $panel-bg;
+  border: 1px solid $gold-dim;
+  border-left: 3px solid $gold;
+  border-radius: 4px;
+  padding: 8px 10px;
+  transition: all 250ms ease;
+}
+
+.header-box {
+  background: linear-gradient(180deg, rgba(184, 134, 11, 0.12) 0%, rgba(15, 15, 20, 0.78) 100%);
+}
+
+.solar-art  { color: $gold-bright; font-size: 10px; }
+.sys-title  { color: $gold; font-weight: bold; font-size: 11px; margin-top: 2px; }
+.uptime-sub { color: $gold; font-size: 10.5px; margin-top: 2px; }
+
+.head       { color: $gold; font-weight: bold; margin-bottom: 4px; font-size: 11px; }
+.val        { color: $gold-bright; font-weight: bold; }
+.sub        { color: $dim; font-size: 10.5px; margin-bottom: 2px; }
+.cal        { font-size: 10.5px; }
+.ascii-mini { color: $dim; font-size: 10px; margin-bottom: 2px; }
+
+/* --- CAVA AUDIO VISUALIZER --- */
+.cava-art {
+  color: $gold-bright;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin: 4px 0 6px 0;
+  padding: 4px 6px;
+  background-color: rgba(0, 0, 0, 0.45);
+  border: 1px dashed $gold-dim;
+  border-radius: 3px;
+}
+
+/* --- GUI PROGRESS BARS --- */
+.bar trough {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid $gold-dim;
+  border-radius: 2px;
+  min-height: 6px;
+  margin-top: 2px;
+}
+
+.bar progress {
+  background: linear-gradient(90deg, $burgundy, $gold);
+  border-radius: 1px;
+  min-height: 6px;
+}
+
+/* --- INTERACTIVE TODO & BUTTONS --- */
+.todo-head {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed $gold-dim;
+}
+
+.todo-input-row { margin-bottom: 6px; }
+
+.todo-input {
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 1px solid $gold-dim;
+  border-radius: 3px;
+  padding: 2px 6px;
+  color: $fg;
+  &:focus { border-color: $gold-bright; }
+}
+
+.todo-check {
+  padding: 2px 0;
+  &:hover { color: $gold-bright; }
+}
+
+.todo-check.done {
+  color: $dim;
+  text-decoration: line-through;
+}
+
+.todo-del {
+  color: $burg-glow;
+  padding: 0 6px;
+  font-weight: bold;
+  &:hover { color: #ffffff; background-color: $burgundy; border-radius: 2px; }
+}
+
+.btn {
+  color: $gold;
+  background-color: rgba(184, 134, 11, 0.1);
+  border: 1px solid $gold-dim;
+  border-radius: 3px;
+  padding: 2px 8px;
+  &:hover {
+    background-color: $burgundy;
+    color: #ffffff;
+    border-color: $burg-glow;
+  }
+}
+
+/* --- CORRUPTION STATE (CPU > 75%) --- */
+.corrupted {
+  background-color: rgba(55, 5, 18, 0.90);
+  border: 1px solid $burg-glow;
+  border-left: 3px solid $burg-glow;
+
+  .head, .sys-title, .solar-art, .val { color: $burg-glow; }
+  .uptime-sub { color: #fca5a5; }
+  .bar progress { background: $burg-glow; }
+  .cava-art { color: $burg-glow; border-color: $burg-glow; }
+}
+
