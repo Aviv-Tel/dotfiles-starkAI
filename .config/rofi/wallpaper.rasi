@@ -1,0 +1,84 @@
+@theme "/dev/null"
+
+configuration {
+    show-icons: true;
+}
+
+* {
+    background: #0a0a0cF2;
+    foreground: #c9c9cc;
+    muted: #6e6e78;
+    accent: #800020;
+    accent-bright: #a31638;
+    border-c: #261a1e;
+    background-color: transparent;
+    text-color: @foreground;
+    font: "JetBrainsMono Nerd Font Mono 9.5";
+}
+
+window {
+    width: 634px;
+    background-color: @background;
+    border: 1px;
+    border-color: @border-c;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing: 8px;
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    padding: 4px 8px;
+    border: 0 0 1px 0;
+    border-color: @border-c;
+    spacing: 8px;
+}
+
+prompt {
+    text-color: @accent-bright;
+}
+
+entry {
+    placeholder: "search...";
+    placeholder-color: @muted;
+    text-color: @foreground;
+}
+
+listview {
+    columns: 4;
+    lines: 2;
+    flow: horizontal;
+    dynamic: true;
+    spacing: 8px;
+    cycle: false;
+}
+
+element {
+    children: [ element-icon ];
+    padding: 4px;
+    border: 2px;
+    border-color: transparent;
+    border-radius: 8px;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+}
+
+element selected.normal {
+    border-color: @accent-bright;
+    background-color: #1f0a10;
+}
+
+element-icon {
+    size: 135px;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    border-radius: 6px;
+}
+
