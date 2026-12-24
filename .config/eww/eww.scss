@@ -1,140 +1,152 @@
-$bg-translucent: rgba(8, 8, 10, 0.85);
-$panel-bg:       rgba(15, 15, 20, 0.78);
-$fg:             #d4d4d8;
-$gold:           #b8860b;
-$gold-bright:    #eab308;
-$gold-dim:       rgba(184, 134, 11, 0.30);
-$burgundy:       #800020;
-$burg-glow:      #dc2626;
-$dim:            #52525b;
-
 * {
   all: unset;
   font-family: "JetBrainsMono Nerd Font Mono", monospace;
-  font-size: 11.5px;
-  color: $fg;
+  font-size: 24px;
+  color: #d4d4d8;
 }
 
 .sidebar-frame {
-  background-color: $bg-translucent;
-  border: 1px solid $gold-dim;
-  border-radius: 6px;
-  padding: 10px;
-  transition: border 300ms ease;
+  background-color: rgba(12, 6, 9, 0.90);
+  border: 1px solid rgba(159, 18, 57, 0.55);
+  box-shadow: inset 0 0 24px rgba(128, 0, 32, 0.35);
+  border-radius: 8px;
+  padding: 12px;
 }
 
 .alert-border {
-  border: 1px solid $burg-glow;
-  box-shadow: inset 0 0 18px rgba(128, 0, 32, 0.45);
+  border: 1px solid #e11d48;
+  box-shadow: inset 0 0 28px rgba(128, 0, 32, 0.70);
 }
 
 .panel {
-  background-color: $panel-bg;
-  border: 1px solid $gold-dim;
-  border-left: 3px solid $gold;
-  border-radius: 4px;
-  padding: 8px 10px;
-  transition: all 250ms ease;
+  background-color: rgba(18, 10, 14, 0.88);
+  border: 1px solid rgba(184, 134, 11, 0.4);
+  border-left: 3px solid #800020;
+  border-radius: 6px;
+  padding: 10px 12px;
 }
 
-.header-box {
-  background: linear-gradient(180deg, rgba(184, 134, 11, 0.12) 0%, rgba(15, 15, 20, 0.78) 100%);
+.viewport {
+  background-image: linear-gradient(180deg, rgba(128, 0, 32, 0.28), rgba(184, 134, 11, 0.12) 45%, rgba(10, 10, 14, 0.95));
+  border: 1px solid #9f1239;
 }
 
-.solar-art  { color: $gold-bright; font-size: 10px; }
-.sys-title  { color: $gold; font-weight: bold; font-size: 11px; margin-top: 2px; }
-.uptime-sub { color: $gold; font-size: 10.5px; margin-top: 2px; }
-
-.head       { color: $gold; font-weight: bold; margin-bottom: 4px; font-size: 11px; }
-.val        { color: $gold-bright; font-weight: bold; }
-.sub        { color: $dim; font-size: 10.5px; margin-bottom: 2px; }
-.cal        { font-size: 10.5px; }
-.ascii-mini { color: $dim; font-size: 10px; margin-bottom: 2px; }
-
-/* --- CAVA AUDIO VISUALIZER --- */
-.cava-art {
-  color: $gold-bright;
-  font-size: 13px;
-  letter-spacing: 1px;
-  margin: 4px 0 6px 0;
-  padding: 4px 6px;
-  background-color: rgba(0, 0, 0, 0.45);
-  border: 1px dashed $gold-dim;
-  border-radius: 3px;
+.viewport-top {
+  border-bottom: 1px dashed rgba(225, 29, 72, 0.45);
+  padding-bottom: 5px;
+  margin-bottom: 5px;
 }
 
-/* --- GUI PROGRESS BARS --- */
-.bar trough {
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid $gold-dim;
-  border-radius: 2px;
-  min-height: 6px;
-  margin-top: 2px;
+.tag        { color: #eab308; font-size: 12px; font-weight: bold; }
+.tag-dim    { color: #8e8288; font-size: 12px; }
+.solar-art  { color: #eab308; font-size: 12px; }
+.sys-title  { color: #fda4af; font-weight: bold; font-size: 13.5px; }
+.uptime-sub { color: #a1a1aa; font-size: 12px; }
+.head       { color: #eab308; font-weight: bold; margin-bottom: 6px; font-size: 13px; }
+
+.ascii-canvas {
+  font-size: 12px;
+  color: #d4d4d8;
+  background-color: rgba(15, 4, 8, 0.55);
+  padding: 8px 9px;
+  border-radius: 5px;
+  border: 1px solid rgba(159, 18, 57, 0.35);
 }
 
-.bar progress {
-  background: linear-gradient(90deg, $burgundy, $gold);
-  border-radius: 1px;
-  min-height: 6px;
+.hist-canvas {
+  font-size: 11.5px;
+  color: #eab308;
+  background-color: rgba(15, 4, 8, 0.6);
+  padding: 6px 8px;
+  border-radius: 5px;
+  border: 1px solid rgba(159, 18, 57, 0.45);
 }
 
-/* --- INTERACTIVE TODO & BUTTONS --- */
+.hm-container {
+  background-color: rgba(15, 4, 8, 0.55);
+  border: 1px solid rgba(159, 18, 57, 0.45);
+  border-radius: 5px;
+  padding: 8px;
+  margin: 5px 0;
+}
+
+.hm-days label { font-size: 11px; color: #8e8288; }
+.sq { font-size: 15px; padding: 0 3px; }
+.sq-today { color: #ffffff; }
+
+/* Blended Burgundy-to-Gold Heatmap Scale */
+.lvl-0 { color: #2f2328; }
+.lvl-1 { color: #6b0f2a; }
+.lvl-2 { color: #9f1239; }
+.lvl-3 { color: #b8860b; }
+.lvl-4 { color: #eab308; }
+
+.hm-footer { margin-top: 4px; }
+
 .todo-head {
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px dashed $gold-dim;
+  border-top: 1px dashed rgba(225, 29, 72, 0.45);
 }
 
-.todo-input-row { margin-bottom: 6px; }
+.todo-input-row { margin-bottom: 7px; }
 
 .todo-input {
-  background-color: rgba(0, 0, 0, 0.5);
-  border: 1px solid $gold-dim;
-  border-radius: 3px;
-  padding: 2px 6px;
-  color: $fg;
-  &:focus { border-color: $gold-bright; }
+  background-color: rgba(15, 4, 8, 0.65);
+  border: 1px solid rgba(159, 18, 57, 0.55);
+  border-radius: 4px;
+  padding: 4px 8px;
+  color: #d4d4d8;
 }
 
-.todo-check {
-  padding: 2px 0;
-  &:hover { color: $gold-bright; }
+.todo-input:focus { 
+  border-color: #eab308; 
+  background-color: rgba(128, 0, 32, 0.25);
 }
 
-.todo-check.done {
-  color: $dim;
-  text-decoration: line-through;
-}
+.todo-check { padding: 2px 0; }
+.todo-check:hover { color: #fda4af; }
+.todo-check.done { color: #6e6e77; text-decoration: line-through; }
 
 .todo-del {
-  color: $burg-glow;
-  padding: 0 6px;
+  color: #e11d48;
+  padding: 1px 7px;
   font-weight: bold;
-  &:hover { color: #ffffff; background-color: $burgundy; border-radius: 2px; }
+}
+
+.todo-del:hover {
+  color: #ffffff;
+  background-color: #800020;
+  border-radius: 3px;
 }
 
 .btn {
-  color: $gold;
-  background-color: rgba(184, 134, 11, 0.1);
-  border: 1px solid $gold-dim;
-  border-radius: 3px;
-  padding: 2px 8px;
-  &:hover {
-    background-color: $burgundy;
-    color: #ffffff;
-    border-color: $burg-glow;
-  }
+  color: #fda4af;
+  background-color: rgba(128, 0, 32, 0.35);
+  border: 1px solid #9f1239;
+  border-radius: 4px;
+  padding: 3px 10px;
 }
 
-/* --- CORRUPTION STATE (CPU > 75%) --- */
+.btn:hover {
+  background-color: #800020;
+  color: #ffffff;
+  border-color: #eab308;
+}
+
 .corrupted {
-  background-color: rgba(55, 5, 18, 0.90);
-  border: 1px solid $burg-glow;
-  border-left: 3px solid $burg-glow;
-
-  .head, .sys-title, .solar-art, .val { color: $burg-glow; }
-  .uptime-sub { color: #fca5a5; }
-  .bar progress { background: $burg-glow; }
-  .cava-art { color: $burg-glow; border-color: $burg-glow; }
+  background-image: linear-gradient(180deg, rgba(128, 0, 32, 0.55), rgba(25, 4, 10, 0.96));
+  border: 1px solid #e11d48;
 }
+
+.corrupted .head,
+.corrupted .sys-title,
+.corrupted .solar-art,
+.corrupted .tag,
+.corrupted .hist-canvas,
+.corrupted .ascii-canvas {
+  color: #e11d48;
+}
+
+.corrupted .uptime-sub { color: #fda4af; }
 

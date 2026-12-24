@@ -1,79 +1,89 @@
-;; --- DATA SOURCES ---
-(defpoll tele  :interval "1s" "~/.config/eww/scripts/telemetry.sh")
-(defpoll mem   :interval "4s" "free -m | awk '/Mem:/ {printf \"%d\", $3/$2 * 100}'")
-(defpoll gpu   :interval "4s" "~/.config/eww/scripts/gpu.sh")
-(defpoll cal   :interval "60s" "cal | sed 's/^/  /'")
-(defpoll todos :interval "1s" "~/.config/eww/scripts/todo_interactive.sh list")
-(defvar new_todo "")
-
-(deflisten cava_bars :initial "                        " "~/.config/eww/scripts/cava.sh")
+;; --- STREAMS & POLLS ---
+(deflisten anim      :initial '{"art":"INITIALIZING ORBIT..."}' "~/.config/eww/scripts/ascii_anim.sh")
+(deflisten hist_data :initial '{"hist":"   │\n   └────────────────────────────"}' "~/.config/eww/scripts/cava_histogram.sh")
 (deflisten title     :initial "NO SIGNAL"  "playerctl --follow metadata --format '{{title}}'")
 (deflisten artist    :initial "DEEP SPACE" "playerctl --follow metadata --format '{{artist}}'")
 
+(defpoll sys     :interval "1s"  :initial '{"cpu":0,"block":"LOADING...","net":"▼ 0 KB/s ▲ 0 KB/s","uptime":"0m","kernel":"linux"}' "~/.config/eww/scripts/cpu_cores.sh")
+(defpoll month   :interval "60s" :initial "MONTH" "date '+%b %Y' | tr '[:lower:]' '[:upper:]'")
+(defpoll todos   :interval "1s"  :initial '[]' "~/.config/eww/scripts/todo_interactive.sh list")
+(defpoll hm      :interval "2s"  :initial '{"weeks":[],"total":"0","streak":"0","best":"0"}' "~/.config/eww/scripts/todo_interactive.sh heatmap")
+(defvar new_todo "")
+
 ;; --- MAIN SIDEBAR ---
 (defwidget sidebar []
-  (box :class {tele.cpu > 75 ? "sidebar-frame alert-border" : "sidebar-frame"}
-       :orientation "v" :space-evenly false :spacing 10
-    (solar_header)
-    (system)
-    (network_box)
-    (media)
-    (planner)))
+  (box :class {sys.cpu > 75 ? "sidebar-frame alert-border" : "sidebar-frame"}
+       :orientation "v" :space-evenly false :spacing 8
+    (solar_viewport)
+    (cpu_cores_panel)
+    (histogram_panel)
+    (heatmap_todo_panel)))
 
-;; --- ANIMATED SOLAR HEADER ---
-(defwidget solar_header []
-  (box :class {tele.cpu > 75 ? "panel corrupted" : "panel header-box"}
+;; --- 1. ANIMATED SOLAR SYSTEM ---
+(defwidget solar_viewport []
+  (box :class {sys.cpu > 75 ? "panel viewport corrupted" : "panel viewport"}
        :orientation "v" :space-evenly false
-    (label :class "solar-art" :halign "center" :text {tele.orbit})
+    (box :class "viewport-top" :orientation "h"
+      (label :class "tag" :halign "start" :text "◉ ORBITAL CAM")
+      (label :class "tag-dim" :halign "end" :text "KRN ${sys.kernel}"))
+    (label :class "solar-art" :halign "center" :text {anim.art})
     (label :class "sys-title" :halign "center"
-           :text {tele.cpu > 75 ? "⚠ INCOMING CORRUPTION ⚠" : "SOL-OS  •  KERNEL ${tele.kernel}"})
+           :text {sys.cpu > 75 ? "⚠ INCOMING CORRUPTION ⚠" : "SOL-OS // SECTOR 09"})
     (label :class "uptime-sub" :halign "center"
-           :text "Solar Corruption Time: ${tele.uptime}")))
+           :text "Solar Corruption Time: ${sys.uptime}")))
 
-;; --- SYSTEM TELEMETRY ---
-(defwidget system []
-  (box :class {tele.cpu > 75 ? "panel corrupted" : "panel"} :orientation "v" :space-evenly false :spacing 6
-    (label :class "head" :halign "start"
-           :text {tele.cpu > 75 ? "╔═[ CORE BREACH ]══════════╗" : "╔═[ CORE TELEMETRY ]═══════╗"})
-    
-    (box :orientation "v" :space-evenly false
-      (box :orientation "h"
-        (label :class "row" :halign "start" :text "CPU LOAD")
-        (label :class "val" :halign "end" :text "${tele.cpu}%"))
-      (progress :class "bar" :value {tele.cpu} :orientation "h"))
-
-    (box :orientation "v" :space-evenly false
-      (box :orientation "h"
-        (label :class "row" :halign "start" :text "MEMORY")
-        (label :class "val" :halign "end" :text "${mem}%"))
-      (progress :class "bar" :value {mem} :orientation "h"))
-
-    (label :class "row" :halign "start" :text "GPU  •  ${gpu}")))
-
-;; --- NETWORK THROUGHPUT ---
-(defwidget network_box []
-  (box :class "panel" :orientation "v" :space-evenly false :spacing 4
-    (label :class "head" :halign "start" :text "╔═[ ORBITAL UPLINK ]═══════╗")
-    (label :class "ascii-mini" :halign "center" :text "◄─── [ /sys/class/net ] ───►")
+;; --- 2. CPU-CORES ASCII MONITOR + NET ---
+(defwidget cpu_cores_panel []
+  (box :class {sys.cpu > 75 ? "panel corrupted" : "panel"} :orientation "v" :space-evenly false :spacing 4
     (box :orientation "h"
-      (label :class "row" :halign "start" :text "▼ RX ${tele.rx}")
-      (label :class "row" :halign "end"   :text "▲ TX ${tele.tx}"))))
+      (label :class "head" :halign "start" :text {sys.cpu > 75 ? "◈ CORE BREACH" : "◈ CPU-CORES"})
+      (label :class "tag-dim" :halign "end" :text {sys.net}))
+    (label :class "ascii-canvas" :halign "start" :text {sys.block})))
 
-;; --- MEDIA + LIVE CAVA VISUALIZER ---
-(defwidget media []
-  (box :class "panel" :orientation "v" :space-evenly false
-    (label :class "head" :halign "start" :text "╔═[ FREQUENCY SCAN ]═══════╗")
-    (label :class "cava-art" :halign "center" :text {cava_bars})
-    (label :class "row" :halign "center" :limit-width 30 :text {title})
-    (label :class "sub" :halign "center" :limit-width 30 :text {artist})))
+;; --- 3. HISTOGRAM AUDIO SPECTRUM ---
+(defwidget histogram_panel []
+  (box :class {sys.cpu > 75 ? "panel corrupted" : "panel"} :orientation "v" :space-evenly false
+    (box :orientation "h"
+      (label :class "head" :halign "start" :text "◈ HISTOGRAM")
+      (label :class "tag-dim" :halign "end" :limit-width 22 :text "${title} • ${artist}"))
+    (label :class "hist-canvas" :halign "center" :text {hist_data.hist})))
 
-;; --- CALENDAR & INTERACTIVE TODO ---
-(defwidget planner []
+;; --- 4. HEATMAP-GRID + INTERACTIVE DIRECTIVES ---
+(defwidget heatmap_todo_panel []
   (box :class "panel" :orientation "v" :space-evenly false
-    (label :class "head" :halign "start" :text "╔═[ STAR CHART ]═══════════╗")
-    (label :class "cal" :halign "center" :text {cal})
-    
-    (label :class "head todo-head" :halign "start" :text "╔═[ DIRECTIVES ]═══════════╗")
+    (box :orientation "h"
+      (label :class "head" :halign "start" :text "${hm.total} contributions in ${month}")
+      (label :class "tag-dim" :halign "end" :text "STREAK ${hm.streak}d"))
+
+    ;; 5-Row Contribution Grid (7 days per row, no invalid :wrap attribute)
+    (box :class "hm-container" :orientation "h" :space-evenly false :spacing 8
+      (box :class "hm-days" :orientation "v" :space-evenly true
+        (label :text "W1")
+        (label :text "W2")
+        (label :text "W3")
+        (label :text "W4")
+        (label :text "W5"))
+      (box :orientation "v" :space-evenly false :spacing 2
+        (for week in {hm.weeks}
+          (box :orientation "h" :space-evenly false :spacing 6
+            (for cell in week
+              (label :class "sq lvl-${cell.level} ${cell.today ? 'sq-today' : ''}"
+                     :tooltip "Day ${cell.day}: ${cell.count} tasks"
+                     :text "■"))))))
+
+    ;; Legend & Busiest Day Readout
+    (box :class "hm-footer" :orientation "h"
+      (label :class "tag-dim" :halign "start" :text "busiest: ${hm.best} tasks")
+      (box :orientation "h" :halign "end" :space-evenly false :spacing 3
+        (label :class "tag-dim" :text "Less ")
+        (label :class "sq lvl-0" :text "■")
+        (label :class "sq lvl-1" :text "■")
+        (label :class "sq lvl-2" :text "■")
+        (label :class "sq lvl-3" :text "■")
+        (label :class "sq lvl-4" :text "■")
+        (label :class "tag-dim" :text " More")))
+
+    (label :class "head todo-head" :halign "start" :text "◈ DIRECTIVES")
     
     (box :class "todo-input-row" :orientation "h" :space-evenly false :spacing 6
       (input :class "todo-input" :hexpand true :value new_todo
@@ -81,7 +91,7 @@
              :onaccept "~/.config/eww/scripts/todo_interactive.sh add '{}' && eww update new_todo=''")
       (button :class "btn" :onclick "~/.config/eww/scripts/todo_interactive.sh add '${new_todo}' && eww update new_todo=''" "+"))
 
-    (box :orientation "v" :space-evenly false :spacing 4
+    (box :orientation "v" :space-evenly false :spacing 3
       (for item in todos
         (box :class "todo-item" :orientation "h" :space-evenly false
           (button :class {item.done ? "todo-check done" : "todo-check"}
@@ -92,12 +102,12 @@
                   :onclick "~/.config/eww/scripts/todo_interactive.sh del ${item.id}"
                   "×"))))))
 
-;; --- LEFT DOCK WINDOW ---
+;; --- WINDOW ---
 (defwindow left_dock
   :monitor 0
-  :geometry (geometry :anchor "top left" :x "12px" :y "12px" :width "310px" :height "97%")
+  :geometry (geometry :anchor "top left" :x "12px" :y "12px" :width "320px" :height "97%")
   :stacking "fg"
-  :reserve (struts :distance "334px" :side "left")
+  :reserve (struts :distance "344px" :side "left")
   :focusable true
   (sidebar))
 
