@@ -1,12 +1,12 @@
 [SddmGreeterTheme]
-Name=starkai-theme
-Description=Inspired by Marvel and Tony Stark
+Name=solaris-theme
+Description=Inspired by Sci-Fi Corrupted Solar System Vibe
 Author=Aviv Shrestha
 Website=https://aviv.com.np
 License=MIT
 Type=sddm-theme
 Version=1
-ConfigFile=Themes/stark.conf
+ConfigFile=Themes/solaris.conf
 MainScript=Main.qml
 TranslationsDirectory=translations
 QtVersion=6
