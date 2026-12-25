@@ -8,7 +8,7 @@ This is **version 1.0** — usable, but still a work in progress. Some fixes and
 
 ## Preview
 
-
+https://github.com/user-attachments/assets/f6577d83-8c9d-416f-ae27-cf285b3a18b1
 
 ---
 
