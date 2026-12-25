@@ -1,6 +1,4 @@
-# Rofi-Wayland
-
-## Overview
+# Overview
 
 This setup uses **Rofi-Wayland** as the application launcher and menu interface. It is the Wayland-compatible version of Rofi, replacing the traditional X11-based Rofi.
 
@@ -27,7 +25,7 @@ The script handles the Power Menu interface and its available system power optio
 
 ## Clipboard Launcher
 
-The Clipboard Launcher is another standalone script located in:
+The Clipboard Launcher is another script located in:
 
 `~/.local/bin/clipmenu.sh`
 

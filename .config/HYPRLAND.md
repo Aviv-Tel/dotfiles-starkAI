@@ -1,8 +1,3 @@
-Here's the updated version with Firefox and Mako added, keeping the same formal documentation style.
-
-markdown
-
-
 # Overview
 
 This setup uses **Hyprland** as the primary window manager, serving as the foundation that brings together the different components of the desktop environment.

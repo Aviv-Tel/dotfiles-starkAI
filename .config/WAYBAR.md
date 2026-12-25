@@ -30,7 +30,6 @@ The nine workspaces are represented by:
 - Saturn
 - Uranus
 - Neptune
-- Pluto
 
 You can modify the workspace icons, module arrangement, and individual module settings directly in the configuration file.
 

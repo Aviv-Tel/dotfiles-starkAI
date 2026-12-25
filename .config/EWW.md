@@ -2,7 +2,7 @@
 
 This setup uses **EWW (ElKowars Wacky Widgets)** to provide a collection of custom desktop widgets for Hyprland.
 
-The configuration includes custom ASCII art, CPU and GPU process monitoring, network throughput, audio visualization using CAVA, and a to-do list tracker inspired by GitHub's interface.
+The configuration includes custom ASCII art, CPU and GPU process monitoring, network throughput, audio visualization using CAVA, and a to-do list tracker inspired by Git's interface.
 
 The widgets are designed to provide useful system information and productivity features while maintaining a consistent desktop appearance.
 

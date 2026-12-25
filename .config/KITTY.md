@@ -59,7 +59,6 @@ The directory contains 24 frames:
 
 - `frames1.txt`
 - `frames2.txt`
-- `frames3.txt`
 - ...
 - `frames24.txt`
 

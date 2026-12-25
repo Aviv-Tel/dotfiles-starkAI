@@ -1,6 +1,4 @@
-# SDDM
-
-## Overview
+# Overview
 
 The SDDM (Simple Desktop Display Manager) theme is inspired by **Keyitdev's astronaut-theme**, with artwork and animations inspired by **Calder Moore**.
 
@@ -38,4 +36,4 @@ Only one theme is used in this setup. There is no need to switch between multipl
 
    ```ini
    [Theme]
-   Current=starkai-theme
+   Current=solaris-theme

@@ -1,4 +1,3 @@
-
 # Overview
 
 This setup uses **AWWW (An Answer to your Wayland Wallpaper Woes)** as the wallpaper daemon for Hyprland, combined with **Rofi** as the graphical wallpaper picker.
@@ -20,8 +19,8 @@ The directory contains both static and animated wallpapers.
 Supported formats include:
 
 - PNG
-- JPG
 - JPEG
+- JPG
 - GIF
 
 The daemon runs in the background and allows wallpapers to be changed without restarting the wallpaper service.
